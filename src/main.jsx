@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import EnigmaFPApp from './enigmaApp.jsx'
+import EnigmaApp from './enigmaApp.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <EnigmaFPAp />
+    <EnigmaApp />
   </StrictMode>,
 )

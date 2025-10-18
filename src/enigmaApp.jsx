@@ -74,28 +74,36 @@ const EnigmaApp = () => {
   };
 
   return (
-    <div className='container'>
+    <div className="container">
       <h2>Enigma Machine</h2>
+      <div className="section-container">
+        <div className="containers input" >
+          <div className="input">
+            <strong>Input:</strong>
+            <textarea
+              className="input"
+              id="input"
+              rows="4"
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              placeholder="Enter message"
+              style={{ width: '100%'  }}
+            />
+          </div>
+        </div>
+        <div className="containers settings">
 
-      <textarea
-        className='input'
-        rows="4"
-        value={input}
-        onChange={e => setInput(e.target.value)}
-        placeholder="Enter message"
-      />
-
-      <div className='rotors' style={{ border: '1px solid #ccc' }}>
+      <div className="rotors" style={{ border: '1px solid #ccc' }}>
         <label>Rotor Selection and Positions:</label>
         {[0, 1, 2].map(i => (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}>
+          <div key={i} id="rotor-select">
             <select value={selectedRotors[i]} onChange={e => updateRotorSelection(i, e.target.value)}>
               {Object.keys(rotorLibrary).map(rotor => (
                 <option key={rotor} value={rotor}>{rotor}</option>
               ))}
             </select>
             <input
-              className='position'
+              className="position"
               type="number"
               min="0"
               max="25"
@@ -104,23 +112,22 @@ const EnigmaApp = () => {
             />
           </div>
         ))}
-      </div>
-
-      <div className='mode-select'>
-        <label>
+        <label for="mode">
           <input
             type="radio"
             name="mode"
+            id="encrypt"
             value="encrypt"
             checked={mode === 'encrypt'}
             onChange={e => setMode(e.target.value)}
           />
           Encrypt
         </label>
-        <label style={{ marginLeft: '20px' }}>
+        <label for='mode'>
           <input
             type="radio"
             name="mode"
+            id="decrypt"
             value="decrypt"
             checked={mode === 'decrypt'}
             onChange={e => setMode(e.target.value)}
@@ -129,13 +136,27 @@ const EnigmaApp = () => {
         </label>
         <button onClick={handleRun} disabled={isAnimating}>
           {isAnimating ? 'Processing...' : (mode === 'decrypt' ? 'Decrypt' : 'Encrypt')}
-        </button>  
+        </button>
+      </div>
+
+
+        </div>
+        <div className="containers output">
+          <div className='output'>
+            <strong>Output:</strong>
+            <input id='ouput'
+              readOnly
+              rows="4"
+              value={output}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="mode-select">
         </div>
 
-      <div className='output'>
-        <strong>Output:</strong>
-        <pre style={{ background: '#111', color: '#0f0', padding: '1rem' }}>{output}</pre>
-      </div>
+      
     </div>
   );
 };

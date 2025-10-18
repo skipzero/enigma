@@ -11,6 +11,7 @@ html, body {
   justify-content: center;
   margin: 0;
   padding: 0;
+  width: 100%;
 }
 
 .container {
@@ -24,6 +25,27 @@ html, body {
   text-transform: uppercase;
 }
 
+.section-container {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+div {
+  border: 1px solid #d35544;
+
+}
+
+.input-container {
+  align-items: flex-start;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 #label-input {
   font-size: 1.5em;
   width: 100%;
@@ -35,7 +57,20 @@ html, body {
   margin-left: 10px;
 }
 
-.input {
+
+.rotors #rotor-select {
+  display: 'flex'; 
+  align-items: 'center';
+  margin-bottom: '10px';
+}
+
+
+.containers {
   width: 33%;
-  margin-bottom: 1rem;
+  height: 50px;
+  border: 1px solid #d35454
+}
+
+.containers .output input {
+  width: 100%;
 }
